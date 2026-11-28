@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11151d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Everett - Roblox Scripter">
+<meta property="og:description" content="Everett, Roblox Luau scripter with around 7 years of experience. Back-end systems for games with millions of visits. Commissions from $20 USD.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* Base reset */
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<title>Everett - Roblox Scripter</title>
+<meta name="description" content="Everett, Roblox Luau scripter with around 7 years of experience. Back-end systems for games with millions of visits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: left-aligned asymmetric hero (pitch + ModuleScript card) on a stud grid, then a ledger of past work with the metric in its own column, then services and contact. */
+:root {
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --ink: #141a26;
+  --muted: #566074;
+  --line: #d9dee8;
+  --accent: #1f5eff;
+  --accent-ink: #ffffff;
+  --stud: rgba(31, 94, 255, 0.10);
+  --ok: #138a4f;
+  --code-bg: #171c27;
+  --code-fg: #d7dce6;
+  --code-dim: #6f7a90;
+  --code-kw: #ff8a5c;
+  --code-str: #a6e07f;
+  --code-num: #ffcf5c;
+  --code-fn: #7fb2ff;
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151d;
+    --surface: #181e29;
+    --ink: #e9edf5;
+    --muted: #97a1b5;
+    --line: #283142;
+    --accent: #5b8cff;
+    --accent-ink: #0b1020;
+    --stud: rgba(91, 140, 255, 0.12);
+    --ok: #4cd98f;
+    --code-bg: #0c1017;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151d;
+  --surface: #181e29;
+  --ink: #e9edf5;
+  --muted: #97a1b5;
+  --line: #283142;
+  --accent: #5b8cff;
+  --accent-ink: #0b1020;
+  --stud: rgba(91, 140, 255, 0.12);
+  --ok: #4cd98f;
+  --code-bg: #0c1017;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Header */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 20px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.brand span { color: var(--accent); }
+.nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.92rem; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--ink); }
+
+/* Hero on a stud grid */
+.hero {
+  background-image: radial-gradient(var(--stud) 2.5px, transparent 3px);
+  background-size: 22px 22px;
+  border-block: 1px solid var(--line);
+}
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding-block: 64px;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+.status i {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent);
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.6vw, 3.3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 20px 0 18px;
+  text-wrap: balance;
+}
+h1 em { font-style: normal; color: var(--accent); }
+.lede { color: var(--muted); font-size: 1.1rem; max-width: 34em; margin: 0 0 28px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 600; font-size: 0.98rem;
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-ghost { border-color: var(--line); background: var(--surface); }
+.btn-ghost:hover { border-color: var(--muted); }
+
+/* ModuleScript card */
+.script {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -24px rgba(10, 20, 40, 0.45);
+  overflow: hidden;
+  min-width: 0;
+}
+.script-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--code-dim);
+}
+.script-bar b { color: var(--code-fg); font-weight: 500; }
+.script-bar .tag {
+  margin-left: auto;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  padding: 1px 8px;
+}
+.script pre {
+  margin: 0;
+  padding: 18px 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.75;
+  counter-reset: ln;
+}
+.script code { display: block; }
+.script .l { display: block; padding-right: 20px; white-space: pre; }
+.script .l::before {
+  counter-increment: ln;
+  content: counter(ln);
+  display: inline-block;
+  width: 3.2em;
+  padding-right: 1.2em;
+  text-align: right;
+  color: rgba(255,255,255,0.22);
+}
+.c { color: var(--code-dim); }
+.k { color: var(--code-kw); }
+.s { color: var(--code-str); }
+.n { color: var(--code-num); }
+.f { color: var(--code-fn); }
+.caret {
+  display: inline-block; width: 0.55em; height: 1.1em;
+  background: var(--code-fn); vertical-align: text-bottom;
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding-block: 8px;
+}
+.stat { padding: 28px 20px 28px 0; }
+.stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
+.stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stat span { color: var(--muted); font-size: 0.9rem; }
+
+/* Sections */
+section.block { padding-block: 72px; border-top: 1px solid var(--line); }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+.section-intro { color: var(--muted); max-width: 40em; margin: 0 0 36px; }
+
+/* Ledger of past work */
+.ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ledger li {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 9rem);
+  gap: 24px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.ledger h3 { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+.ledger a.group {
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.ledger a.group:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.ledger a.group::after { content: " ↗"; font-size: 0.8em; color: var(--accent); }
+.ledger .meta { display: block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+.ledger p { margin: 0; color: var(--muted); max-width: 38em; }
+.ledger p strong { color: var(--ink); font-weight: 600; }
+.ledger .metric {
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+.ledger .metric small {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* Showcase: video cards. To add a demo, set the card's href to the video URL and change the label to "Watch demo". */
+/* Featured clips span the full row; the smaller clips sit three to a row. */
+.reel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.clip {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  min-width: 0;
+}
+a.clip:hover { border-color: var(--accent); }
+.thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  background:
+    radial-gradient(rgba(255,255,255,0.07) 2px, transparent 2.5px) 0 0 / 18px 18px,
+    linear-gradient(135deg, var(--code-bg), color-mix(in srgb, var(--accent) 35%, var(--code-bg)));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.thumb .play {
+  width: 58px; height: 58px; border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  display: grid; place-items: center;
+}
+.thumb .play::before {
+  content: "";
+  border-left: 16px solid #ffffff;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  margin-left: 5px;
+}
+.thumb .file {
+  position: absolute; left: 14px; bottom: 12px;
+  font-family: var(--font-mono); font-size: 0.75rem;
+  color: rgba(255,255,255,0.75);
+}
+.clip-body { padding: 20px 22px 22px; display: grid; gap: 8px; align-content: start; }
+.clip-body h3 { margin: 0; font-size: 1.08rem; }
+.clip-body p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.clip-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chips span {
+  font-family: var(--font-mono); font-size: 0.72rem;
+  border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; color: var(--muted);
+}
+.clip.featured {
+  grid-column: 1 / -1;
+  grid-template-rows: none;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+.clip.featured .thumb { aspect-ratio: auto; min-height: 460px; overflow: hidden; }
+.thumb img.shot {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; max-width: 100%;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+.thumb:has(img.shot)::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8, 12, 20, 0.7), rgba(8, 12, 20, 0) 45%);
+}
+.thumb .play, .thumb .file { position: relative; z-index: 1; }
+.thumb .file { position: absolute; }
+.clip.featured:hover img.shot:not(.fit) { transform: scale(1.03); }
+.thumb img.shot.fit { object-fit: contain; }
+.thumb img.shot.blur { filter: blur(18px) brightness(0.55); transform: scale(1.15); }
+.clip.featured:hover img.shot.blur { transform: scale(1.18); }
+button.play { padding: 0; cursor: pointer; transition: transform .15s ease; }
+button.play:hover { transform: scale(1.06); }
+/* Playing: the vertical video sits centered over a dimmed, blurred copy of the thumbnail. */
+.thumb.playing img.shot { filter: blur(16px) brightness(0.35); }
+.thumb.playing img.shot.fit, .thumb.playing .play, .thumb.playing .file { display: none; }
+.thumb.playing::after { display: none; }
+.thumb video.player {
+  position: absolute; inset: 0; z-index: 2;
+  width: 100%; height: 100%; max-width: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+.clip.featured .clip-body { padding: 32px; align-content: center; gap: 12px; }
+.clip.featured h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.4rem; line-height: 1.2; }
+.clip.featured .play { width: 76px; height: 76px; background: var(--accent); border-color: transparent; }
+.badge {
+  justify-self: start;
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 999px; padding: 2px 10px;
+}
+.badge-live { display: inline-flex; align-items: center; gap: 7px; color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.badge-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.play-game { justify-self: start; margin-top: 6px; font-size: 0.92rem; padding: 10px 18px; }
+.watch { font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+a.clip .watch, a.watch { color: var(--accent); text-decoration: none; }
+a.watch:hover { text-decoration: underline; }
+
+/* Services */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  min-width: 0;
+}
+.panel h3 {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin: 0 0 16px; font-size: 1.15rem;
+}
+.panel h3 .side {
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 400;
+  color: var(--muted); letter-spacing: 0.04em;
+}
+.panel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.panel li { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); gap: 8px; }
+.panel li::before { content: "›"; color: var(--accent); font-weight: 700; }
+.panel li b { font-weight: 600; }
+.panel li span { color: var(--muted); }
+.panel.primary { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+.principles h4 { margin: 0 0 6px; font-size: 1rem; }
+.principles p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.principles code {
+  font-family: var(--font-mono); font-size: 0.85em;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 5px; padding: 0 5px;
+}
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+.handle {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.handle-label { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.handle-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.handle-row output {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  user-select: all;
+  overflow-wrap: anywhere;
+  flex: 1 1 12rem;
+}
+.copy {
+  font: inherit; font-weight: 600; font-size: 0.9rem;
+  padding: 9px 16px; border-radius: 9px; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); border: 0;
+}
+.handle small { color: var(--muted); }
+.profile-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.profile-link { font-weight: 600; color: var(--accent); text-decoration: none; }
+.profile-link:hover { text-decoration: underline; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--ink); }
+.price { display: grid; gap: 2px; margin-bottom: 16px; }
+.price b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.price small { color: var(--muted); font-size: 0.92rem; }
+.terms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.terms span {
+  font-size: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 12px;
+  color: var(--muted);
+}
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 0.85rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 44px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .ledger li { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; }
+  .ledger li > div:first-child { grid-column: 1; }
+  .ledger .metric { grid-column: 2; grid-row: 1; }
+  .ledger p { grid-column: 1 / -1; }
+  .split, .contact, .reel { grid-template-columns: minmax(0, 1fr); }
+  .clip.featured { grid-template-columns: minmax(0, 1fr); }
+  .clip.featured .thumb { aspect-ratio: 4 / 5; min-height: 0; }
+  .clip.featured .clip-body { padding: 20px 22px 22px; }
+  .principles { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  section.block { padding-block: 56px; }
+}
+@media (max-width: 480px) {
+  .nav { display: none; }
+  .script pre { font-size: 0.78rem; }
+  .stat { padding: 20px 12px 20px 0; }
+  .stat + .stat { padding-left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret { animation: none; }
+  .thumb img.shot, button.play { transition: none; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="#top">Everett<span>.</span>lua</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#work">Experience</a>
+    <a href="#showcase">Showcase</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <span class="status"><i aria-hidden="true"></i>Open for commissions</span>
+        <h1 id="hero-title">Roblox scripter for games that need to <em>hold up at scale.</em></h1>
+        <p class="lede">I'm Everett, an 18-year-old Luau scripter with around 7 years of experience. I've built systems for games with millions of visits. I specialize in back-end work and handle front-end just as comfortably.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#contact">Hire me</a>
+          <a class="btn btn-ghost" href="#work">See my work</a>
+        </div>
+      </div>
+
+      <figure class="script" aria-label="Profile written as a Luau ModuleScript" style="margin:0">
+        <div class="script-bar"><b>Everett</b> ModuleScript <span class="tag">ServerScriptService</span></div>
+<pre><code><span class="l"><span class="c">--!strict</span></span><span class="l"><span class="k">local</span> Everett = {}</span><span class="l"> </span><span class="l">Everett.Role = <span class="s">"Scripter"</span></span><span class="l">Everett.Focus = { <span class="s">"Back-End"</span>, <span class="s">"Front-End"</span> }</span><span class="l">Everett.Experience = <span class="n">7</span> <span class="c">-- years</span></span><span class="l">Everett.Visits = <span class="n">4_500_000</span> <span class="c">-- and counting</span></span><span class="l"> </span><span class="l"><span class="k">function</span> Everett:<span class="f">Build</span>(idea: Idea)</span><span class="l">	<span class="k">return</span> self:<span class="f">Optimize</span>(idea):<span class="f">Ship</span>()</span><span class="l"><span class="k">end</span></span><span class="l"> </span><span class="l"><span class="k">return</span> Everett<span class="caret" aria-hidden="true"></span></span></code></pre>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>~7 yrs</b><span>scripting on Roblox</span></div>
+      <div class="stat" role="listitem"><b>4.5M+</b><span>visits on games I worked on</span></div>
+      <div class="stat" role="listitem"><b>200K+</b><span>members across client groups</span></div>
+      <div class="stat" role="listitem"><b>3+</b><span>YouTube creator collaborations</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <p class="eyebrow">Experience</p>
+      <h2 id="work-title">Where I've shipped code</h2>
+      <p class="section-intro">Groups and creators I've scripted for. Some of these games are private now, but the systems ran live for millions of players.</p>
+
+      <ul class="ledger">
+        <li>
+          <div><h3><a class="group" href="https://www.roblox.com/communities/4956464/Touch-Guap" target="_blank" rel="noopener">TouchGuap</a></h3><span class="meta">75K+ member group</span></div>
+          <p>Contributed to the projects <strong>ROSICIANS</strong> and <strong>SOUTHSIDE CHICAGO 2</strong>. Both games are private now.</p>
+          <div class="metric">3M+<small>combined visits</small></div>
+        </li>
+        <li>
+          <div><h3><a class="group" href="https://www.roblox.com/communities/5268800/South-Central-Chronicles" target="_blank" rel="noopener">South Central Chronicles</a></h3><span class="meta">50K+ member group</span></div>
+          <p>Built systems for <strong>SOUTH CENTRAL 2</strong>, now private.</p>
+          <div class="metric">1.5M+<small>visits</small></div>
+        </li>
+        <li>
+          <div><h3><a class="group" href="https://www.roblox.com/communities/86621/Argentina" target="_blank" rel="noopener">BrokenBone Argentina</a></h3><span class="meta">Community</span></div>
+          <p>Officially ranked as a <strong>Developer</strong> within the community.</p>
+          <div class="metric">Dev<small>official rank</small></div>
+        </li>
+        <li>
+          <div><h3>Creator collaborations</h3><span class="meta">YouTube</span></div>
+          <p>Scripter for current and former YouTube creators <strong>elOrionYT</strong>, <strong><a class="group" href="https://www.roblox.com/communities/3577585/Tinenquitos-3" target="_blank" rel="noopener">TinenQa</a></strong> and <strong>Foncri</strong>.</p>
+          <div class="metric">3+<small>creators</small></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="showcase" aria-labelledby="showcase-title">
+    <div class="wrap">
+      <p class="eyebrow">Showcase</p>
+      <h2 id="showcase-title">Systems in action</h2>
+      <p class="section-intro">Short clips of systems I've scripted, running in Studio and in live servers.</p>
+
+      <div class="reel">
+        <div class="clip featured">
+          <div class="thumb" data-video="videos/rorunner-pt1.mp4">
+            <img class="shot" src="trailer-thumb.png" alt="Gameplay from the trailer: a player in a temple with lava and pillars">
+            <button class="play" type="button" aria-label="Play Full Game Trailer (RoRunner Pt1)"></button>
+            <span class="file">0:30</span>
+          </div>
+          <div class="clip-body">
+            <span class="badge">Every system scripted by me</span>
+            <h3>Full Game Trailer (RoRunner Pt1)</h3>
+            <p>Cutscenes, movement systems and much more. Everything you see in this trailer runs on code I wrote.</p>
+            <div class="clip-foot">
+              <div class="chips"><span>Back-end</span><span>Front-end</span><span>Cutscenes</span><span>Movement</span></div>
+              <a class="watch" href="https://www.youtube.com/shorts/ExLPpOoDDCI" target="_blank" rel="noopener">Also on YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="clip featured">
+          <div class="thumb" data-video="videos/rorunner-pt2.mp4">
+            <img class="shot blur" src="rorunner-pt2-poster.jpg" alt="">
+            <img class="shot fit" src="rorunner-pt2-poster.jpg" alt="Gameplay from RoRunner Pt2: a player running through a desert parkour course">
+            <button class="play" type="button" aria-label="Play RoRunner Pt2"></button>
+            <span class="file">0:13</span>
+          </div>
+          <div class="clip-body">
+            <span class="badge">Same game - More systems</span>
+            <h3>RoRunner Pt2</h3>
+            <p>A closer look at the same game: NPCs, career mode and other systems, all scripted by me.</p>
+            <div class="clip-foot">
+              <div class="chips"><span>Back-end</span><span>NPCs</span><span>Career mode</span></div>
+              <a class="watch" href="https://www.youtube.com/shorts/3-xeSasufZY" target="_blank" rel="noopener">Also on YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="clip featured">
+          <div class="thumb" data-video="videos/soccer.mp4">
+            <img class="shot" src="soccer-poster.jpg" alt="A player dribbling the ball past training dummies on a soccer pitch">
+            <button class="play" type="button" aria-label="Play Soccer League 101 gameplay"></button>
+            <span class="file">0:30</span>
+          </div>
+          <div class="clip-body">
+            <span class="badge badge-live"><i aria-hidden="true"></i>In beta - Still getting updates</span>
+            <h3>Soccer League 101</h3>
+            <p>A soccer game I'm scripting. This clip shows ball control, dribbling, shots with effects, character physics, net physics, ragdoll, and AI goalkeepers and players. The live game has a lot more, so you can jump in and try it yourself.</p>
+            <div class="clip-foot">
+              <div class="chips"><span>Back-end</span><span>Ball physics</span><span>Ragdoll</span><span>AI players</span><span>VFX</span></div>
+            </div>
+            <a class="btn btn-primary play-game" href="https://www.roblox.com/games/122903041805359/Soccer-League-101" target="_blank" rel="noopener">Play on Roblox ↗</a>
+          </div>
+        </div>
+        <div class="clip">
+          <div class="thumb" data-video="videos/goalkeeper.mp4">
+            <img class="shot" src="goalkeeper-poster.jpg" alt="A goalkeeper standing in front of the net during a training session">
+            <button class="play" type="button" aria-label="Play Goalkeeper System and GK Training"></button>
+            <span class="file">0:30</span>
+          </div>
+          <div class="clip-body">
+            <span class="badge">Soccer League 101</span>
+            <h3>Goalkeeper System &amp; GK Training</h3>
+            <p>The goalkeeper tool and system, plus a GK training mode where a bot shoots at you automatically so you can practice saves.</p>
+            <div class="clip-foot">
+              <div class="chips"><span>Back-end</span><span>Tools</span><span>Bot AI</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="clip">
+          <div class="thumb" data-video="videos/spritesheet.mp4">
+            <img class="shot" src="spritesheet-poster.jpg" alt="A 2D sprite character standing in a 3D Roblox map">
+            <button class="play" type="button" aria-label="Play 2D Spritesheet Animation"></button>
+            <span class="file">0:21</span>
+          </div>
+          <div class="clip-body">
+            <span class="badge">Scripted by me</span>
+            <h3>2D Spritesheet Animation</h3>
+            <p>A 2D character animated frame by frame from a spritesheet, moving through a 3D Roblox world.</p>
+            <div class="clip-foot">
+              <div class="chips"><span>Front-end</span><span>Animation</span><span>Spritesheets</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="clip">
+          <div class="thumb" data-video="videos/territory.mp4">
+            <img class="shot" src="territory-poster.jpg" alt="A round in progress: players and bots painting the letter-tile arena in purple, green and orange">
+            <button class="play" type="button" aria-label="Play Color Territory Game"></button>
+            <span class="file">0:30</span>
+          </div>
+          <div class="clip-body">
+            <span class="badge">Everything scripted by me</span>
+            <h3>Color Territory Game</h3>
+            <p>Pick a color and paint the arena before everyone else. Includes the round system, the color picker, live leaderboard and the bots you play against.</p>
+            <div class="clip-foot">
+              <div class="chips"><span>Back-end</span><span>Bot AI</span><span>Rounds</span><span>UI</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h2 id="services-title">What I can build for you</h2>
+      <p class="section-intro">I turn complex ideas into optimized, working code. Back-end is my specialty, and I can take a feature all the way to the player's screen.</p>
+
+      <div class="split">
+        <div class="panel primary">
+          <h3>Back-end <span class="side">SPECIALTY - SERVER</span></h3>
+          <ul>
+            <li><div><b>Player data.</b> <span>DataStores that save reliably and don't lose progress.</span></div></li>
+            <li><div><b>Core game systems.</b> <span>Rounds, jobs, inventories, shops and economies.</span></div></li>
+            <li><div><b>Server-side validation.</b> <span>Secure RemoteEvents so exploiters can't break the game.</span></div></li>
+            <li><div><b>Optimization.</b> <span>Less lag and fewer crashes in full servers.</span></div></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Front-end <span class="side">CLIENT</span></h3>
+          <ul>
+            <li><div><b>UI scripting.</b> <span>Menus, HUDs and shops wired to real game data.</span></div></li>
+            <li><div><b>Game feel.</b> <span>Tweens, camera work and client-side effects.</span></div></li>
+            <li><div><b>Client systems.</b> <span>Input handling and responsive controls on PC, mobile and console.</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="principles">
+        <div>
+          <h4>Clean code</h4>
+          <p>Organized <code>ModuleScript</code>s that your team can read and extend after I hand them over.</p>
+        </div>
+        <div>
+          <h4>Optimized from the start</h4>
+          <p>Systems built to stay fast when the server is full, not just in an empty test place.</p>
+        </div>
+        <div>
+          <h4>Gameplay first</h4>
+          <p>The goal is a game players enjoy and come back to. The code serves that.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Let's take your project to the next level.</h2>
+        <p class="section-intro" style="margin-bottom:20px">I take any commission, short or long. Send me a message on Discord with what you need built and your timeline, and I'll reply with a quote.</p>
+        <div class="price">
+          <span class="handle-label">Prices</span>
+          <b>From $20 USD</b>
+          <small>From quick jobs to long projects. The final price depends on the size of the work.</small>
+        </div>
+        <div class="terms">
+          <span>Short commissions</span>
+          <span>Long-term projects</span>
+          <span>English, Portuguese &amp; Spanish</span>
+        </div>
+      </div>
+      <div class="handle">
+        <span class="handle-label">Discord</span>
+        <div class="handle-row">
+          <output id="discord-handle">ogeverett</output>
+          <button class="copy" id="copy-discord" type="button">Copy</button>
+        </div>
+        <small id="copy-status" aria-live="polite">Add me and send your project details.</small>
+        <div class="profile-row">
+          <span class="handle-label">Roblox</span>
+          <a class="profile-link" href="https://www.roblox.com/users/387802375/profile" target="_blank" rel="noopener">View my profile ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Everett - Roblox Luau Scripter</span>
+    <a href="https://www.roblox.com/users/387802375/profile" target="_blank" rel="noopener">Roblox profile ↗</a>
+  </div>
+</footer>
+
+<script>
+// Showcase: clicking play swaps the thumbnail for the hosted video and starts it.
+document.querySelectorAll('.thumb[data-video] button.play').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var thumb = btn.closest('.thumb');
+    document.querySelectorAll('.thumb video.player').forEach(function (other) { other.pause(); });
+    var video = thumb.querySelector('video.player');
+    if (!video) {
+      video = document.createElement('video');
+      video.className = 'player';
+      video.src = thumb.getAttribute('data-video');
+      video.controls = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      thumb.appendChild(video);
+    }
+    thumb.classList.add('playing');
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+});
+
+(function () {
+  var btn = document.getElementById('copy-discord');
+  var handle = document.getElementById('discord-handle');
+  var status = document.getElementById('copy-status');
+  function selectHandle() {
+    var range = document.createRange();
+    range.selectNodeContents(handle);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  btn.addEventListener('click', function () {
+    var text = handle.textContent.trim();
+    var done = function () { btn.textContent = 'Copied'; status.textContent = 'Username copied. Add me on Discord.'; };
+    var fallback = function () { selectHandle(); status.textContent = 'Selected. Press Ctrl+C to copy.'; };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
