@@ -10,7 +10,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
-/* Base reset */
 :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 img { max-width: 100%; }
@@ -24,7 +23,6 @@ html { scroll-behavior: smooth; }
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: left-aligned asymmetric hero (pitch + ModuleScript card) on a stud grid, then a ledger of past work with the metric in its own column, then services and contact. */
 :root {
   --bg: #f2f4f8;
   --surface: #ffffff;
@@ -93,7 +91,6 @@ a { color: inherit; }
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 
-/* Header */
 .top {
   display: flex;
   align-items: center;
@@ -114,7 +111,6 @@ a { color: inherit; }
 .nav a { text-decoration: none; color: var(--muted); }
 .nav a:hover { color: var(--ink); }
 
-/* Hero on a stud grid */
 .hero {
   background-image: radial-gradient(var(--stud) 2.5px, transparent 3px);
   background-size: 22px 22px;
@@ -170,7 +166,6 @@ h1 em { font-style: normal; color: var(--accent); }
 .btn-ghost { border-color: var(--line); background: var(--surface); }
 .btn-ghost:hover { border-color: var(--muted); }
 
-/* ModuleScript card */
 .script {
   background: var(--code-bg);
   color: var(--code-fg);
@@ -226,7 +221,6 @@ h1 em { font-style: normal; color: var(--accent); }
 }
 @keyframes blink { 50% { opacity: 0; } }
 
-/* Stats */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -245,7 +239,6 @@ h1 em { font-style: normal; color: var(--accent); }
 }
 .stat span { color: var(--muted); font-size: 0.9rem; }
 
-/* Sections */
 section.block { padding-block: 72px; border-top: 1px solid var(--line); }
 .eyebrow {
   font-family: var(--font-mono);
@@ -266,7 +259,6 @@ h2 {
 }
 .section-intro { color: var(--muted); max-width: 40em; margin: 0 0 36px; }
 
-/* Ledger of past work */
 .ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .ledger li {
   display: grid;
@@ -300,9 +292,6 @@ h2 {
   font-size: 0.74rem;
   color: var(--muted);
 }
-
-/* Showcase: video cards. To add a demo, set the card's href to the video URL and change the label to "Watch demo". */
-/* Featured clips span the full row; the smaller clips sit three to a row. */
 .reel {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -381,7 +370,6 @@ a.clip:hover { border-color: var(--accent); }
 .clip.featured:hover img.shot.blur { transform: scale(1.18); }
 button.play { padding: 0; cursor: pointer; transition: transform .15s ease; }
 button.play:hover { transform: scale(1.06); }
-/* Playing: the vertical video sits centered over a dimmed, blurred copy of the thumbnail. */
 .thumb.playing img.shot { filter: blur(16px) brightness(0.35); }
 .thumb.playing img.shot.fit, .thumb.playing .play, .thumb.playing .file { display: none; }
 .thumb.playing::after { display: none; }
@@ -407,7 +395,6 @@ button.play:hover { transform: scale(1.06); }
 a.clip .watch, a.watch { color: var(--accent); text-decoration: none; }
 a.watch:hover { text-decoration: underline; }
 
-/* Services */
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -449,7 +436,6 @@ a.watch:hover { text-decoration: underline; }
   border-radius: 5px; padding: 0 5px;
 }
 
-/* Contact */
 .contact {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -566,7 +552,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
       <figure class="script" aria-label="Profile written as a Luau ModuleScript" style="margin:0">
         <div class="script-bar"><b>Everett</b> ModuleScript <span class="tag">ServerScriptService</span></div>
-<pre><code><span class="l"><span class="c">--!strict</span></span><span class="l"><span class="k">local</span> Everett = {}</span><span class="l"> </span><span class="l">Everett.Role = <span class="s">"Scripter"</span></span><span class="l">Everett.Focus = { <span class="s">"Back-End"</span>, <span class="s">"Front-End"</span> }</span><span class="l">Everett.Experience = <span class="n">7</span> <span class="c">-- years</span></span><span class="l">Everett.Visits = <span class="n">4_500_000</span> <span class="c">-- and counting</span></span><span class="l"> </span><span class="l"><span class="k">function</span> Everett:<span class="f">Build</span>(idea: Idea)</span><span class="l">	<span class="k">return</span> self:<span class="f">Optimize</span>(idea):<span class="f">Ship</span>()</span><span class="l"><span class="k">end</span></span><span class="l"> </span><span class="l"><span class="k">return</span> Everett<span class="caret" aria-hidden="true"></span></span></code></pre>
+<pre><code><span class="l"><span class="c">--!strict</span></span><span class="l"><span class="k">local</span> Everett = {}</span><span class="l"> </span><span class="l">Everett.Role = <span class="s">"Scripter"</span></span><span class="l">Everett.Focus = { <span class="s">"Back-End"</span>, <span class="s">"Front-End"</span> }</span><span class="l">Everett.Experience = <span class="n">7</span> <span class="c">-- years</span></span><span class="l"> </span><span class="l"><span class="k">function</span> Everett:<span class="f">Build</span>(idea: Idea)</span><span class="l">	<span class="k">return</span> self:<span class="f">Optimize</span>(idea):<span class="f">Ship</span>()</span><span class="l"><span class="k">end</span></span><span class="l"> </span><span class="l"><span class="k">return</span> Everett<span class="caret" aria-hidden="true"></span></span></code></pre>
       </figure>
     </div>
   </section>
